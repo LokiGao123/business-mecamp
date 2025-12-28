@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MECAMP - K-12 商科教育平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0f172a',    /* 深夜蓝 - 沉稳背景 */
+                            primary: '#2563eb', /* 科技蓝 - 主按钮/链接 */
+                            orange: '#f97316',  /* 活力橙 - 强调色 */
+                            light: '#f1f5f9',   /* 浅灰蓝 - 板块背景 */
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .cursor-blink { animation: blink 1s step-end infinite; }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+        .min-h-text { min-height: 1.5em; }
+        /* 图片悬停放大效果 */
+        .zoom-img { transition: transform 0.5s ease; }
+        .group:hover .zoom-img { transform: scale(1.05); }
+    </style>
+</head>
+<body class="bg-white text-gray-800 flex flex-col min-h-screen">
+
+    <!-- 1. 顶部导航栏 -->
+    <nav class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-50 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-brand-primary rounded-lg flex items-center justify-center text-white font-bold text-lg">M</div>
+                    <span class="font-extrabold text-2xl text-brand-dark tracking-tight">MECAMP</span>
+                </div>
+                
+                <!-- 桌面菜单 -->
+                <div class="hidden md:flex md:items-center md:space-x-8">
+                    <a href="#" class="text-gray-900 font-medium hover:text-brand-primary transition">首页</a>
+                    <a href="#articles" class="text-gray-500 font-medium hover:text-brand-primary transition">教学洞察</a>
+                    <a href="#activities" class="text-gray-500 font-medium hover:text-brand-primary transition">学生活动</a>
+                    <a href="#cases" class="text-gray-500 font-medium hover:text-brand-primary transition">课程体系</a>
+                </div>
+
+                <!-- 用户信息 -->
+                <div class="flex items-center gap-4">
+                    <div class="text-right hidden sm:block">
+                        <div class="text-xs text-gray-400">当前用户</div>
+                        <div class="text-sm font-bold text-gray-800">李同学</div>
+                    </div>
+                    <div class="h-9 w-9 rounded-full bg-brand-orange text-white flex items-center justify-center font-bold shadow-md ring-2 ring-orange-100">L</div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. Hero 区域 (保留打字机效果) -->
+    <header class="bg-brand-dark pt-20 pb-32 relative overflow-hidden">
+        <!-- 装饰背景 -->
+        <div class="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-blue-900 to-transparent opacity-30"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="md:w-2/3">
+                <span class="inline-block py-1 px-3 rounded-full bg-blue-900/50 border border-blue-700 text-blue-300 text-xs font-semibold tracking-wider mb-4">
+                    MECAMP EDUCATION
+                </span>
+                <h1 class="text-4xl md:text-6xl font-extrabold text-white tracking-tight mb-6 leading-tight">
+                    培养未来的 <br/>
+                    <span id="typewriter-text" class="text-transparent bg-clip-text bg-gradient-to-r from-brand-orange to-yellow-400"></span>
+                    <span class="cursor-blink text-white font-light">|</span>
+                </h1>
+                <p class="text-lg text-gray-400 max-w-2xl leading-relaxed">
+                    在 MECAMP，我们不只是教授商业知识，更通过实战模拟与案例分析，塑造青少年的财商思维与领导力。
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. 核心功能入口 (上浮卡片) -->
+    <section class="-mt-24 relative z-20 mb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- 教学课件 -->
+                <div class="bg-white rounded-xl shadow-xl border border-gray-100 p-6 hover:shadow-2xl transition duration-300 transform hover:-translate-y-1 group cursor-pointer">
+                    <div class="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center text-brand-primary mb-4 group-hover:bg-brand-primary group-hover:text-white transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900">教学课件库</h3>
+                    <p class="text-gray-500 text-sm mt-2 mb-4">获取最新的课程讲义与预习资料。</p>
+                    <span class="text-brand-primary text-sm font-semibold flex items-center group-hover:gap-2 transition-all">进入学习 &rarr;</span>
+                </div>
+                <!-- 视频资源 -->
+                <div class="bg-white rounded-xl shadow-xl border border-gray-100 p-6 hover:shadow-2xl transition duration-300 transform hover:-translate-y-1 group cursor-pointer">
+                    <div class="w-12 h-12 bg-orange-50 rounded-lg flex items-center justify-center text-brand-orange mb-4 group-hover:bg-brand-orange group-hover:text-white transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900">视频微课堂</h3>
+                    <p class="text-gray-500 text-sm mt-2 mb-4">名师精讲，随时随地回顾重点。</p>
+                    <span class="text-brand-orange text-sm font-semibold flex items-center group-hover:gap-2 transition-all">开始观看 &rarr;</span>
+                </div>
+                <!-- 互动练习 -->
+                <div class="bg-white rounded-xl shadow-xl border border-gray-100 p-6 hover:shadow-2xl transition duration-300 transform hover:-translate-y-1 group cursor-pointer">
+                    <div class="w-12 h-12 bg-emerald-50 rounded-lg flex items-center justify-center text-emerald-600 mb-4 group-hover:bg-emerald-600 group-hover:text-white transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900">实战模拟练习</h3>
+                    <p class="text-gray-500 text-sm mt-2 mb-4">通过模拟游戏巩固商业知识点。</p>
+                    <span class="text-emerald-600 text-sm font-semibold flex items-center group-hover:gap-2 transition-all">挑战自我 &rarr;</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. MECAMP 洞察 (文章/公众号) -->
+    <section id="articles" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900">MECAMP 洞察</h2>
+                <p class="mt-4 text-gray-500">来自一线导师的教育感悟与商业思维分享</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- 文章卡片 1 -->
+                <article class="flex flex-col group cursor-pointer">
+                    <div class="overflow-hidden rounded-xl mb-4 h-48 relative">
+                        <!-- 这里的图片使用了 Unsplash 占位图 -->
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="文章配图" class="w-full h-full object-cover zoom-img">
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-xs font-bold text-brand-primary">教育理念</div>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-brand-primary transition">为什么青少年需要尽早接触经济学？</h3>
+                        <p class="text-gray-500 text-sm line-clamp-2 mb-4">经济学不仅仅是关于金钱，更是关于选择的智慧。在资源有限的情况下如何做出最优决策...</p>
+                    </div>
+                    <div class="flex items-center justify-between mt-auto pt-4 border-t border-gray-100">
+                        <span class="text-xs text-gray-400">2024年1月15日</span>
+                        <span class="text-sm font-semibold text-brand-primary">阅读全文</span>
+                    </div>
+                </article>
+
+                <!-- 文章卡片 2 -->
+                <article class="flex flex-col group cursor-pointer">
+                    <div class="overflow-hidden rounded-xl mb-4 h-48 relative">
+                        <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="文章配图" class="w-full h-full object-cover zoom-img">
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-xs font-bold text-brand-orange">导师随笔</div>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-brand-primary transition">打破思维定式：MECAMP 课堂观察日记</h3>
+                        <p class="text-gray-500 text-sm line-clamp-2 mb-4">在上周的“模拟创业”环节中，这组学生的操作让我感到惊讶，他们完全跳出了传统的价格战思维...</p>
+                    </div>
+                    <div class="flex items-center justify-between mt-auto pt-4 border-t border-gray-100">
+                        <span class="text-xs text-gray-400">2024年2月2日</span>
+                        <span class="text-sm font-semibold text-brand-primary">阅读全文</span>
+                    </div>
+                </article>
+
+                <!-- 文章卡片 3 -->
+                <article class="flex flex-col group cursor-pointer">
+                    <div class="overflow-hidden rounded-xl mb-4 h-48 relative">
+                        <img src="https://images.unsplash.com/photo-1544531586-fde5298cdd40?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="文章配图" class="w-full h-full object-cover zoom-img">
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-xs font-bold text-purple-600">行业分析</div>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-brand-primary transition">给家长的建议：如何培养孩子的财商</h3>
+                        <p class="text-gray-500 text-sm line-clamp-2 mb-4">财商教育不等于教孩子炒股。我们整理了5个在家庭生活中就能实践的小游戏...</p>
+                    </div>
+                    <div class="flex items-center justify-between mt-auto pt-4 border-t border-gray-100">
+                        <span class="text-xs text-gray-400">2024年2月10日</span>
+                        <span class="text-sm font-semibold text-brand-primary">阅读全文</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. 精彩瞬间 & 反馈 (浅灰色背景区分) -->
+    <section id="activities" class="py-16 bg-brand-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-3xl font-bold text-gray-900">精彩瞬间 & 反馈</h2>
+                    <p class="mt-2 text-gray-600">记录每一次成长的脚印，倾听真实的声音</p>
+                </div>
+                <a href="#" class="hidden md:inline-flex items-center text-brand-primary font-semibold hover:text-brand-dark mt-4 md:mt-0">
+                    查看更多活动记录 &rarr;
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- 左侧：活动图集 (模拟相册) -->
+                <div class="grid grid-cols-2 gap-4 h-full">
+                    <div class="col-span-2 h-48 md:h-64 rounded-xl overflow-hidden relative shadow-md">
+                        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover hover:scale-105 transition duration-500" alt="活动合影">
+                        <div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/70 to-transparent p-4">
+                            <p class="text-white font-bold">2023 冬季商业挑战赛</p>
+                        </div>
+                    </div>
+                    <div class="h-32 md:h-40 rounded-xl overflow-hidden shadow-md">
+                        <img src="https://images.unsplash.com/photo-1531545514256-b1400bc00f31?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover hover:scale-105 transition duration-500" alt="小组讨论">
+                    </div>
+                    <div class="h-32 md:h-40 rounded-xl overflow-hidden shadow-md relative group">
+                        <img src="https://images.unsplash.com/photo-1577896333050-5398606e4a78?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover hover:scale-105 transition duration-500" alt="学生演讲">
+                        <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                            <span class="text-white font-bold text-sm">+30 张照片</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右侧：学员/家长反馈 (对话框样式) -->
+                <div class="flex flex-col space-y-6 justify-center">
+                    <!-- 反馈 1 -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 relative">
+                        <svg class="w-8 h-8 text-brand-orange opacity-20 absolute top-4 left-4" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21L14.017 18C14.017 16.8954 13.1216 16 12.017 16H9C9.55228 16 10 15.5523 10 15V9C10 8.44772 9.55228 8 9 8H5C4.44772 8 4 8.44772 4 9V15C4 16.6569 5.34315 18 7 18H9.93333C9.43333 19.3333 8.33333 21 7 21H14.017ZM21.017 21L21.017 18C21.017 16.8954 20.1216 16 19.017 16H16C16.5523 16 17 15.5523 17 15V9C17 8.44772 16.5523 8 16 8H12C11.4477 8 11 8.44772 11 9V15C11 16.6569 12.3431 18 14 18H16.9333C16.4333 19.3333 15.3333 21 14 21H21.017Z" /></svg>
+                        <p class="text-gray-600 italic mb-4 relative z-10 pl-4">“MECAMP 的课程改变了我对‘做生意’的看法。以前觉得只要有产品就行，现在我知道了市场调研和现金流的重要性。非常有意思的体验！”</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-gray-200 overflow-hidden">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="头像">
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-gray-900">张泽宇</h4>
+                                <span class="text-xs text-gray-400">2023 暑期营学员</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 反馈 2 -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 relative">
+                        <p class="text-gray-600 italic mb-4 pl-4">“作为家长，我看到了孩子自信心的提升。课程结束后，他竟然主动做了一个家庭开支的Excel表格，这让我非常惊喜。”</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-gray-200 overflow-hidden">
+                                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="头像">
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-gray-900">刘女士</h4>
+                                <span class="text-xs text-gray-400">学员家长</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. 课程体系 & 优秀案例 -->
+    <section id="cases" class="py-16 bg-white relative overflow-hidden">
+        <!-- 背景装饰 -->
+        <div class="absolute right-0 top-0 w-1/3 h-full bg-blue-50/50 -skew-x-12 z-0"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                
+                <!-- 左侧：课程体系介绍 -->
+                <div>
+                    <span class="text-brand-primary font-bold tracking-wide uppercase text-sm">System & Methodology</span>
+                    <h2 class="text-3xl font-bold text-gray-900 mt-2 mb-6">MECAMP 沉浸式课程体系</h2>
+                    <p class="text-gray-600 mb-8">结合国际前沿的 PBL (项目制学习) 理念，我们设计了分阶梯的商科成长路径，适合不同年龄段的青少年。</p>
+                    
+                    <ul class="space-y-6">
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-brand-primary mt-1">
+                                <span class="font-bold">L1</span>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-bold text-gray-900">商业启蒙 (Discovery)</h4>
+                                <p class="text-sm text-gray-500 mt-1">认识金钱，理解供需关系，建立基础的经济学世界观。</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center text-brand-orange mt-1">
+                                <span class="font-bold">L2</span>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-bold text-gray-900">实战模拟 (Simulation)</h4>
+                                <p class="text-sm text-gray-500 mt-1">模拟股市交易，经营虚拟公司，体验决策带来的风险与收益。</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center text-purple-600 mt-1">
+                                <span class="font-bold">L3</span>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-bold text-gray-900">创业孵化 (Incubation)</h4>
+                                <p class="text-sm text-gray-500 mt-1">从0到1撰写商业计划书，面对投资人路演，尝试真实创业。</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 右侧：优秀案例 (明星学员卡) -->
+                <div class="relative">
+                    <div class="absolute -top-4 -left-4 w-20 h-20 bg-yellow-100 rounded-full mix-blend-multiply filter blur-xl opacity-70"></div>
+                    <div class="absolute -bottom-4 -right-4 w-20 h-20 bg-blue-100 rounded-full mix-blend-multiply filter blur-xl opacity-70"></div>
+                    
+                    <div class="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden p-8">
+                        <div class="flex justify-between items-start mb-6">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900">优秀案例：校园咖啡亭项目</h3>
+                                <span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded mt-2 inline-block">净利润: ¥5,200+</span>
+                            </div>
+                            <div class="bg-brand-orange text-white text-xs px-3 py-1 rounded-full font-bold">Star Case</div>
+                        </div>
+                        
+                        <div class="flex gap-4 mb-6">
+                            <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" class="w-20 h-20 rounded-lg object-cover" alt="项目图">
+                            <p class="text-sm text-gray-600 italic">
+                                "我们在学校运动会期间发现了饮料排队的痛点，通过预售券和移动推车的方式，成功解决了拥堵，并实现了盈利..."
+                            </p>
+                        </div>
+
+                        <div class="border-t border-gray-100 pt-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-gray-300 flex items-center justify-center text-gray-500 text-xs">A组</div>
+                                <div>
+                                    <p class="text-sm font-bold text-gray-900">陈同学 & 团队</p>
+                                    <p class="text-xs text-gray-500">MECAMP 2023 夏季实战营</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 装饰性的背景卡片 -->
+                    <div class="absolute top-4 left-4 w-full h-full bg-gray-50 rounded-2xl -z-10 border border-gray-200 transform rotate-2"></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-brand-dark text-white pt-16 pb-8 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 bg-brand-primary rounded-lg flex items-center justify-center font-bold text-white">M</div>
+                        <span class="font-bold text-xl">MECAMP</span>
+                    </div>
+                    <p class="text-gray-400 text-sm max-w-sm">
+                        致力于为中国青少年提供最优质的商业与经济学启蒙教育。让每一个孩子都拥有面对未来世界的经济自信。
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4 text-white">快速链接</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-brand-orange">关于我们</a></li>
+                        <li><a href="#" class="hover:text-brand-orange">课程介绍</a></li>
+                        <li><a href="#" class="hover:text-brand-orange">师资力量</a></li>
+                        <li><a href="#" class="hover:text-brand-orange">联系合作</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4 text-white">关注我们</h4>
+                    <div class="flex items-center gap-4">
+                        <!-- 微信二维码模拟 -->
+                        <div class="w-24 h-24 bg-white p-1 rounded-lg">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=MECAMP" alt="微信公众号" class="w-full h-full">
+                        </div>
+                        <p class="text-xs text-gray-400">
+                            扫码关注公众号<br>
+                            获取最新教育资讯
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-sm text-gray-500">&copy; 2024 MECAMP Education. All rights reserved.</p>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <a href="#" class="text-gray-500 hover:text-white text-sm">隐私政策</a>
+                    <a href="#" class="text-gray-500 hover:text-white text-sm">用户协议</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 打字机脚本 -->
+    <script>
+        const phrases = [
+            { text: "商业领袖", color: "from-brand-orange to-red-500" },
+            { text: "创新思维者", color: "from-blue-400 to-cyan-300" },
+            { text: "财富管理者", color: "from-green-400 to-emerald-600" }
+        ];
+
+        const textElement = document.getElementById('typewriter-text');
+        let phraseIndex = 0; 
+        let charIndex = 0;   
+        let isDeleting = false; 
+
+        function type() {
+            const currentPhrase = phrases[phraseIndex];
+            
+            // 动态修改渐变色 Class
+            // 注意：Tailwind 的动态 class 需要完整的类名才能被解析，这里简化处理
+            // 为了简化，我们在 HTML 里硬编码了通用的 gradient 结构，这里只修改内容
+            // 若要改变颜色，可以通过修改 style 或者 className (需确保CSS已加载)
+            
+            // 这里我们保持橙黄色调为主，或者你可以添加逻辑切换 class
+            
+            if (isDeleting) {
+                textElement.textContent = currentPhrase.text.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                textElement.textContent = currentPhrase.text.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typeSpeed = isDeleting ? 50 : 150;
+
+            if (!isDeleting && charIndex === currentPhrase.text.length) {
+                isDeleting = true;
+                typeSpeed = 2000; 
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                typeSpeed = 500;
+            }
+
+            setTimeout(type, typeSpeed);
+        }
+        document.addEventListener('DOMContentLoaded', type);
+    </script>
+</body>
+</html>
